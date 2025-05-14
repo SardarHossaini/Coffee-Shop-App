@@ -33,10 +33,6 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: MyBottomNavBar(
         onChange: (index) => NavigateBottomBar(index),
       ),
-      appBar: AppBar(
-        backgroundColor: Colors.brown,
-        title: Text("Coffee"),
-      ),
       body: page[_selectedIndex],
     );
   }
