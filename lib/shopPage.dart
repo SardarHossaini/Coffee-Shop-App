@@ -1,5 +1,6 @@
 import 'package:coffee_app/Models/coffee.dart';
 import 'package:coffee_app/Models/coffeeShop.dart';
+import 'package:coffee_app/components/coffeeTile.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,10 @@ class ShopPage extends StatefulWidget {
 }
 
 class _ShopPageState extends State<ShopPage> {
+  void addToCart(Coffee coffee) {
+    Provider.of<CoffeeShop>(context, listen: false).addItemToCart(coffee);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<CoffeeShop>(
@@ -31,10 +36,9 @@ class _ShopPageState extends State<ShopPage> {
                               // get individual coffee
                               Coffee eachCoffee = value.coffeeList[index];
                               // return list tile for this coffee
-                              return ListTile(
-                                title: Text(eachCoffee.name),
-                                subtitle: Text("\$ ${eachCoffee.price}"),
-                                leading: Image.asset(eachCoffee.pathImage),
+                              return CoffeeTile(
+                                coffee: eachCoffee,
+                                onPressed: () => addToCart(eachCoffee),
                               );
                             }))
                   ],
