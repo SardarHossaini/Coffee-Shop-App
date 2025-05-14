@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'coffee.dart';
 
-class CoffeeShop {
+class CoffeeShop extends ChangeNotifier {
   // List of Coffees
   final List<Coffee> _shop = [
     // Black coffee
