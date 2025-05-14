@@ -38,6 +38,7 @@ class _ShopPageState extends State<ShopPage> {
                               // return list tile for this coffee
                               return CoffeeTile(
                                 coffee: eachCoffee,
+                                icon: Icon(Icons.shopping_bag),
                                 onPressed: () => addToCart(eachCoffee),
                               );
                             }))
