@@ -14,6 +14,7 @@ class ShopPage extends StatefulWidget {
 class _ShopPageState extends State<ShopPage> {
   void addToCart(Coffee coffee) {
     Provider.of<CoffeeShop>(context, listen: false).addItemToCart(coffee);
+    print("Yesss");
   }
 
   @override
@@ -38,7 +39,7 @@ class _ShopPageState extends State<ShopPage> {
                               // return list tile for this coffee
                               return CoffeeTile(
                                 coffee: eachCoffee,
-                                icon: Icon(Icons.shopping_bag),
+                                icon: const Icon(Icons.shopping_bag),
                                 onPressed: () => addToCart(eachCoffee),
                               );
                             }))

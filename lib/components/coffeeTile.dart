@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class CoffeeTile extends StatelessWidget {
   final Coffee coffee;
-  final Function onPressed;
+  final Function()? onPressed;
   final Widget icon;
   const CoffeeTile(
       {super.key,
@@ -26,7 +26,7 @@ class CoffeeTile extends StatelessWidget {
           fit: BoxFit.cover,
         ),
         trailing: IconButton(
-          onPressed: () {},
+          onPressed: onPressed,
           icon: icon,
         ),
       ),
