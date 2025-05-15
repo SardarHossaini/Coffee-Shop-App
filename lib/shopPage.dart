@@ -18,7 +18,15 @@ class _ShopPageState extends State<ShopPage> {
     showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: Text("Successfully added to cart"),
+              title: Text(
+                "Successfully added to card",
+                style: TextStyle(fontSize: 16),
+              ),
+              icon: Icon(Icons.task_alt),
+              iconColor: Colors.green,
+              backgroundColor: Colors.brown[50],
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
             ));
   }
 

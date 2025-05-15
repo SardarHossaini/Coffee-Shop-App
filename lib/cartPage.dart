@@ -2,6 +2,7 @@ import 'package:coffee_app/Models/coffee.dart';
 import 'package:coffee_app/Models/coffeeShop.dart';
 import 'package:coffee_app/components/coffeeTile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 class CartPage extends StatefulWidget {
@@ -16,6 +17,9 @@ class _CartPageState extends State<CartPage> {
     Provider.of<CoffeeShop>(context, listen: false).removeItemFromCart(coffee);
   }
 
+  void payNow() {
+    // Payment method
+  }
   @override
   Widget build(BuildContext context) {
     return Consumer<CoffeeShop>(
@@ -41,6 +45,22 @@ class _CartPageState extends State<CartPage> {
                                 onPressed: () => deleteFromCart(eachUserCoffee),
                               );
                             })),
+                    GestureDetector(
+                      onTap: payNow,
+                      child: Container(
+                        padding: EdgeInsets.all(18),
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                            color: Colors.brown,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: Center(
+                          child: Text(
+                            "Pay Now",
+                            style: TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    )
                   ],
                 ),
               ),
