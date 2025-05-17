@@ -1,5 +1,6 @@
 import 'package:coffee_app/Models/coffeeShop.dart';
 import 'package:coffee_app/home.dart';
+import 'package:coffee_app/introPage.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       create: (context) => CoffeeShop(),
       builder: (context, child) => const MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: HomePage(),
+        home: IntroPage(),
       ),
     );
   }
